@@ -34,6 +34,28 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <style>
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#0f3d48,#06202a 70%);cursor:pointer;transition:opacity .6s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .in{display:grid;justify-items:center;gap:6px;text-align:center;animation:rise .9s ease-out both}
+#splash svg{width:min(46vw,240px);height:auto;overflow:visible}
+#splash .loop{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.4s .2s ease-in-out forwards}
+#splash small{font:600 18px Fredoka,Nunito,sans-serif;color:var(--soft);letter-spacing:.02em;margin-top:10px}
+#splash strong{font:700 clamp(40px,8vw,64px)/1.05 Fredoka,Nunito,sans-serif;color:var(--cream)}
+#splash strong span{background:linear-gradient(90deg,#ff2fa8,#8a5ce6);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<div id="splash" role="img" aria-label="Made by Infinity VR">
+  <div class="in">
+    <svg viewBox="0 0 200 100" aria-hidden="true"><defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#4aa8e6"/><stop offset=".28" stop-color="#8a5ce6"/><stop offset=".5" stop-color="#ff2fa8"/><stop offset=".72" stop-color="#b04fe0"/><stop offset="1" stop-color="#5ab4ee"/></linearGradient></defs>
+      <path class="loop" d="M100 50 C80 20,30 20,30 50 C30 80,80 80,100 50 C120 20,170 20,170 50 C170 80,120 80,100 50 Z" fill="none" stroke="url(#ig)" stroke-width="14" stroke-linecap="round"/>
+      <path class="loop" d="M100 50 C80 20,30 20,30 50 C30 80,80 80,100 50 C120 20,170 20,170 50 C170 80,120 80,100 50 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" transform="translate(0,-3)"/></svg>
+    <small>Made by</small>
+    <strong>Infinity <span>VR</span></strong>
+  </div>
+</div>
+<script>{const s=document.getElementById('splash'),go=()=>{if(s.classList.contains('out'))return;s.classList.add('out');setTimeout(()=>s.remove(),700)};s.addEventListener('click',go);setTimeout(go,2800)}</script>
+<style>
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(4vw,16px);background:var(--deep);border-bottom:1px solid var(--line)}
 header h1{font-size:26px;margin-right:auto}
 header h1 span{color:var(--coral)}
@@ -81,6 +103,7 @@ header h1 span{color:var(--coral)}
   <div><h2>Power-ups and achievements</h2><p>Peek shows every card, Hint lights a pair, Freeze stops the clock. Earn more with combos, golden pairs and three-star finishes. Eighteen achievements and your stats live under Achievements.</p></div>
   <div><h2>Other modes</h2><p>Quick play, 2 Players on one device, Time challenge, and Online with a friend using a 4-digit room code (online needs internet).</p></div>
   <div><h2>In VR</h2><p>Open the page in your headset browser and press Enter VR. Point and pull the trigger, pinch, or turn on Board near and touch the cards. The board turns to follow where you look (switch it off in Settings). Pause anytime from the board.</p></div>
+  <div><h2>Made by Infinity VR</h2><p>Memory Room 3D is a game by Infinity VR. Thanks for playing!</p></div>
   <div><h2>Play offline</h2><p>Open the game once with internet and it is saved on your device. On Meta Quest, install it from the browser menu and it appears in your App Library and plays without internet.</p></div>
 </section>
 
@@ -146,7 +169,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let msgT;function note(t,ms=4200){msgEl.textContent=t;msgEl.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>msgEl.classList.remove('on'),ms)}
 
 /* ---------- saved data and game state ---------- */
-const settings=Object.assign({level:'medium',theme:'shapes',room:'room',music:false,sound:true,near:false,follow:true},load('memroom-settings',{}));
+const settings=Object.assign({time:60000,level:'medium',theme:'shapes',room:'room',music:false,sound:true,near:false,follow:true},load('memroom-settings',{}));
 const saveSettings=()=>save('memroom-settings',settings);
 const stats=Object.assign({games:0,wins:0,pairs:0,bestCombo:0,powerUsed:0,bosses:{},rooms:{},duo:0,online:0,daily:{},streak:0,lastDaily:''},load('memroom-stats',{}));
 const saveStats=()=>save('memroom-stats',stats);
@@ -214,7 +237,7 @@ function decorFor(r){
  const ring=(n,min,max,fn)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=min+Math.random()*(max-min),x=Math.cos(a)*d,z=Math.sin(a)*d;if(Math.abs(x)<4.5&&z>-5.5)continue;fn(x,z,i)}};
  if(r==='room'){
   const om=new THREE.MeshBasicMaterial({color:'#bfe9e6',transparent:true,opacity:.55}),og=new THREE.SphereGeometry(.07,16,10);g.userData.orbs=[];
-  for(let i=0;i<10;i++){const o=new THREE.Mesh(og,om),a=Math.random()*Math.PI*2,d=2.4+Math.random()*3;o.position.set(Math.cos(a)*d,1.2+Math.random()*2,GZ+Math.sin(a)*d*.8-1);o.userData.y=o.position.y;o.scale.setScalar(.6+Math.random());g.add(o);g.userData.orbs.push(o)}
+  for(let i=0;i<10;i++){const o=new THREE.Mesh(og,om),sd=Math.random()<.5?-1:1;o.position.set(sd*(1.4+Math.random()*4.5),1+Math.random()*2.2,GZ-1-Math.random()*4);o.userData.y=o.position.y;o.scale.setScalar(.6+Math.random());g.add(o);g.userData.orbs.push(o)}
  }else if(r==='space'){
   const n=1400,p=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(40+Math.random()*30);if(v.y<-2)v.y=-v.y;p.set([v.x,v.y,v.z],i*3)}
   const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(p,3));
@@ -380,12 +403,12 @@ const logo=panel(1.5,.34,1500,340,(g,W,H)=>{
   g.fillStyle=face?'#ffcf4a':'#fff3df';starP(g,0,0,face?30:18,face?13:7,face?5:4);g.fill();g.restore()};
  card(150,170,-.18,false);card(225,160,.12,true);card(W-225,160,-.12,true);card(W-150,170,.18,false);
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff3df';g.font=`700 120px ${FONT}`;g.fillText('Memory Room',W/2,140);
- g.fillStyle='#ff6b4a';g.font=`600 52px ${FONT}`;g.fillText('3D  ·  VR  ·  six worlds',W/2,250)},titleG);
+ g.fillStyle='#ff6b4a';g.font=`600 52px ${FONT}`;g.fillText('3D  ·  VR  ·  six worlds',W/2,240);g.fillStyle='#a9cfca';g.font=`600 34px ${FONT}`;g.fillText('Made by Infinity VR',W/2,306)},titleG);
 logo.position.set(0,.47,0);
 const TB=[
  ['Adventure',()=>`${totalStars()}/90 stars`,()=>openMap(),1],['Daily challenge',()=>dailyDone()?`Done today · streak ${streakNow()}`:streakNow()?`Streak ${streakNow()} · play today`:'A new board every day',()=>startDaily(),0],
  ['Quick play',()=>`${settings.level[0].toUpperCase()+settings.level.slice(1)} · ${THEMES[settings.theme].name}`,()=>startMode('solo'),0],['2 Players',()=>'Take turns on one device',()=>startMode('duo'),0],
- ['Time challenge',()=>'Beat the clock',()=>startMode('timed'),0],['Online',()=>'Play a friend with a code',()=>startMode('online'),0],
+ ['Time challenge',()=>`${settings.level[0].toUpperCase()+settings.level.slice(1)} · ${fmt(settings.time)}`,()=>openOv('timepick'),0],['Online',()=>'Play a friend with a code',()=>startMode('online'),0],
  ['Achievements',()=>`${Object.keys(achieved).length}/${ACH.length} unlocked`,()=>openOv('ach'),0],['How to play',()=>'Rules, power-ups, VR',()=>openOv('help'),0]];
 const titleBtns=TB.map(([lab,sub,act,pri],i)=>{const b=mkBtn(.7,.15,()=>lab,null,act,titleG,{primary:pri,sub,fs:48});b.position.set(i%2?.37:-.37,.16-Math.floor(i/2)*.18,0);return b});
 {const b=mkBtn(.44,.11,()=>'Settings',null,()=>openOv('settings'),titleG);b.position.set(0,-.6,0);titleBtns.push(b)}
@@ -430,6 +453,19 @@ const SROWS=[
  [[['Board near','near'],['Follow me','follow']],.34,v=>v==='near'?near:settings.follow,v=>{if(v==='near'){near=!near;settings.near=near;applyRig()}else settings.follow=!settings.follow;saveSettings()}]];
 SROWS.forEach(([opts,w,isOn,set],r)=>{const y=.31-r*.15;let x=-.5;opts.forEach(([lab,v])=>{ovBtn('settings',w,lab,()=>{set(v);refreshAll()},x+w/2,y,{on:()=>isOn(v),fs:w<.2?36:42});x+=w+.025})});
 ovBtn('settings',.4,'Close',()=>closeOv(),0,-.48,{primary:1});
+
+/* time challenge picker: choose board size and time */
+const TIMES=[30000,45000,60000,90000,120000,180000];
+ovGroup('timepick',1.5,.96,'Time challenge','#ffcf4a',(c,W,H)=>{c.fillStyle='#a9cfca';c.font=`600 40px ${FONT}`;c.textAlign='left';c.textBaseline='middle';
+ c.fillText('Board size',40,H/2-.2*800);c.fillText('Time',40,H/2-.04*800);
+ const[cc,rr2]=LEVELS[settings.level],best=load('memroom-best',{})[`${settings.level}-timed-${settings.time}`];
+ c.textAlign='center';c.fillStyle='#fff3df';c.font=`600 44px ${FONT}`;c.fillText(`Find ${cc*rr2/2} pairs in ${fmt(settings.time)}`,W/2,H/2+.11*800);
+ c.fillStyle='#ffcf4a';c.font=`600 34px ${FONT}`;c.fillText(best?`Your best here: ${best.m} moves, ${fmt(best.t)}`:'No best score yet for this pick',W/2,H/2+.18*800)});
+const refreshTP=()=>{OV.timepick.bg.userData.redraw();OV.timepick.btns.forEach(b=>b.userData.redraw())};
+{let x=-.45;[['Easy','easy'],['Medium','medium'],['Hard','hard']].forEach(([lab,v])=>{ovBtn('timepick',.26,lab,()=>{settings.level=v;saveSettings();refreshTP()},x+.13,.2,{on:()=>settings.level===v});x+=.285})}
+{let x=-.45;TIMES.forEach(t=>{ovBtn('timepick',.17,({30000:'30s',45000:'45s',60000:'1 min',90000:'1.5 min',120000:'2 min',180000:'3 min'})[t],()=>{settings.time=t;saveSettings();refreshTP()},x+.085,.04,{on:()=>settings.time===t,fs:36});x+=.195})}
+ovBtn('timepick',.4,'Start',()=>{closeOvSilent();startMode('timed')},-.22,-.34,{primary:1,h:.12});
+ovBtn('timepick',.36,'Cancel',()=>closeOv(),.22,-.34,{h:.12});
 
 /* pause */
 ovGroup('pause',1.1,1.02,'Paused','#ffcf4a');
@@ -633,7 +669,7 @@ function build(preset){
   if(preset){theme=preset.theme;CF={cols:preset.cols,rows:preset.rows,limit:0,twist:-1,ice:0};turn=preset.first}
   else if(mode==='daily'){const d=dailyCfg();CF=d;rnd=d.rng;theme=d.theme;if(room!==d.room)setRoom(d.room)}
   else if(mode==='adventure')CF=advCfg(advW,advL);
-  else{const[c,r]=LEVELS[settings.level];CF={cols:c,rows:r,limit:mode==='timed'?TIME[settings.level]:0,twist:-1,ice:0};theme=settings.theme}
+  else{const[c,r]=LEVELS[settings.level];CF={cols:c,rows:r,limit:mode==='timed'?settings.time:0,twist:-1,ice:0};theme=settings.theme}
   if(mode==='adventure')theme=settings.theme;
   const{cols,rows}=CF;total=cols*rows/2;
   const symIdx=shuffle([...Array(12).keys()],rnd).slice(0,total),goldSym=preset?preset.gold:total>=8?symIdx[0]:-1;
@@ -787,7 +823,7 @@ function win(){
   stats.daily[day]=Math.min(stats.daily[day]||999,moves);saveStats();unlock('daily');if(stats.streak>=3)unlock('streak3');
   showWin({col:'#4fb3ff',title:'Daily done!',stars:-1,l1:`${moves} moves  ·  best today ${stats.daily[day]}`,l2:`Streak ${stats.streak} day${stats.streak>1?'s':''} · new board tomorrow`,a:'Play again',fa:()=>build(),b:'Home',fb:goHome});
  }else{
-  const key=mode==='timed'?settings.level+'-timed':settings.level,best=load('memroom-best',{}),prev=best[key],isBest=!prev||moves<prev.m||(moves===prev.m&&doneMs<prev.t);
+  const key=mode==='timed'?`${settings.level}-timed-${settings.time}`:settings.level,best=load('memroom-best',{}),prev=best[key],isBest=!prev||moves<prev.m||(moves===prev.m&&doneMs<prev.t);
   if(isBest){best[key]={m:moves,t:doneMs};save('memroom-best',best)}
   showWin({col:'#ff6b4a',title:'Semma! You won!',stars:-1,l1:L?`${moves} moves  ·  ${fmtLeft(L-doneMs)} to spare`:`${moves} moves  ·  ${fmt(doneMs)}`,
    l2:isBest?'New best for this size!':`Best: ${best[key].m} moves · ${fmt(best[key].t)}`,a:'Play again',fa:()=>build(),b:'Home',fb:goHome});
