@@ -1,7 +1,7 @@
 // Memory Room 3D offline cache. Change VERSION when you upload new files so players get the update.
-const VERSION = 'memroom-v6';
+const VERSION = 'memroom-v7';
 const FILES = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html', './logo.png', './manifest.webmanifest',
   './three.module.js', './RoundedBoxGeometry.js', './peerjs.min.js',
   './fredoka-latin-500-normal.woff2', './fredoka-latin-600-normal.woff2', './fredoka-latin-700-normal.woff2',
   './nunito-latin-400-normal.woff2', './nunito-latin-600-normal.woff2', './nunito-latin-700-normal.woff2',
