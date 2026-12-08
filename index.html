@@ -7,20 +7,20 @@
 <meta name="claude:search" content="A 3D memory card matching game that works in the browser, in a VR headset and offline as an installable app. Six adventure worlds (a teal town, a forest, a beach, snowy peaks, candy land and outer space) with stars, bosses and ice cards, a daily challenge, solo, two-player, timed and online modes, power-ups, achievements, per-world music, and a board that turns to follow you in VR. Like the classic Concentration or pairs card game, built with WebGL and WebXR.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#06202a">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* VOICE: playful, warm game night
    IDEA: a card board on an easel carried through six little worlds, like a board-game adventure map
    PICTURE: the live 3D board fills the first screen, starting on its title card
    COLOUR and TYPE: deep teal page, coral card backs, cream faces, gold for rewards; Fredoka titles, Nunito body
    LAYOUT: slim header with stats and quick controls, full-width 3D stage, short how-to below */
-@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:dark;--bg:#0a2a33;--deep:#06202a;--ink:#eaf6f3;--soft:#a9cfca;--coral:#ff6b4a;--cream:#fff3df;--gold:#ffcf4a;--line:rgba(234,246,243,.14)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -84,7 +84,7 @@ header h1 span{color:var(--coral)}
   <div><h2>Play offline</h2><p>Open the game once with internet and it is saved on your device. On Meta Quest, install it from the browser menu and it appears in your App Library and plays without internet.</p></div>
 </section>
 
-<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/geometries/RoundedBoxGeometry.js":"./lib/RoundedBoxGeometry.js"}}</script>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/geometries/RoundedBoxGeometry.js":"./RoundedBoxGeometry.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -510,7 +510,7 @@ function closeOnline(){OV.online.g.visible=false;overlay=null;if(mode==='online'
 const PFX='memroom3d-';
 let peer=null,conn=null,isHost=false,myIdx=0,gameNo=0,remoteHov=-1,sentHov=-2;
 function connected(){return!!(conn&&conn.open)}
-function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();const sc=document.createElement('script');sc.src='./lib/peerjs.min.js';sc.onload=()=>window.Peer?res():rej(new Error('peer'));sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc)})}
+function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();const sc=document.createElement('script');sc.src='./peerjs.min.js';sc.onload=()=>window.Peer?res():rej(new Error('peer'));sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc)})}
 function cleanupNet(){const c=conn,p=peer;conn=null;peer=null;remoteHov=-1;try{c&&c.close()}catch(e){}try{p&&p.destroy()}catch(e){}}
 async function hostGame(tries=0){
  if(!navigator.onLine){setOnl('home','You are offline. Online play needs internet.');return}

@@ -1,11 +1,11 @@
 // Memory Room 3D offline cache. Change VERSION when you upload new files so players get the update.
-const VERSION = 'memroom-v2';
+const VERSION = 'memroom-v3';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
-  './lib/three.module.js', './lib/RoundedBoxGeometry.js', './lib/peerjs.min.js',
-  './fonts/fredoka-latin-500-normal.woff2', './fonts/fredoka-latin-600-normal.woff2', './fonts/fredoka-latin-700-normal.woff2',
-  './fonts/nunito-latin-400-normal.woff2', './fonts/nunito-latin-600-normal.woff2', './fonts/nunito-latin-700-normal.woff2',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
+  './three.module.js', './RoundedBoxGeometry.js', './peerjs.min.js',
+  './fredoka-latin-500-normal.woff2', './fredoka-latin-600-normal.woff2', './fredoka-latin-700-normal.woff2',
+  './nunito-latin-400-normal.woff2', './nunito-latin-600-normal.woff2', './nunito-latin-700-normal.woff2',
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
